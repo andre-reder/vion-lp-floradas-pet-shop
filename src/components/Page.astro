@@ -1,0 +1,132 @@
+---
+// React islands
+import Navbar from "./Navbar.tsx";
+import Hero from "./Hero.tsx";
+import Manifesto from "./Manifesto.tsx";
+import Services from "./Services.tsx";
+import Differentials from "./Differentials.tsx";
+import Process from "./Process.tsx";
+import Experience from "./Experience.tsx";
+import Testimonials from "./Testimonials.tsx";
+import FAQ from "./FAQ.tsx";
+import Contact from "./Contact.tsx";
+import Footer from "./Footer.tsx";
+import SmoothScrollController from "./SmoothScrollController.tsx";
+import ScrollProgress from "./ScrollProgress.tsx";
+import ConceptBanner from "./ConceptBanner.tsx";
+import ContextualCursor from "./ContextualCursor.tsx";
+---
+
+<SmoothScrollController client:load />
+<ScrollProgress client:load />
+<ContextualCursor client:load />
+<ConceptBanner client:load />
+
+<Navbar client:load />
+
+<main id="main">
+  <Hero client:load />
+  <Manifesto client:visible />
+  <Services client:visible />
+  <Differentials client:visible />
+  <Process client:visible />
+  <Experience client:visible />
+  <Testimonials client:visible />
+  <FAQ client:visible />
+  <Contact client:visible />
+</main>
+
+<Footer client:visible />
+
+<style is:global>
+  @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@300;400;500;600;700;800&display=swap");
+
+  :root {
+    /* Floradas — organic editorial palette */
+    --color-canvas: #F4EEE0;          /* warm cream */
+    --color-canvas-deep: #ECE4D2;     /* deeper cream */
+    --color-surface: #FBF7EE;         /* lifted surface */
+    --color-surface-elevated: #FFFFFF;
+    --color-ink: #243027;             /* deep forest ink */
+    --color-ink-soft: #3C4A3E;
+    --color-text-muted: #5E6B5C;
+    --color-border: #D8CFB8;
+    --color-border-soft: #E4DCC6;
+
+    --color-forest: #2F4A37;          /* deep sage forest */
+    --color-forest-deep: #1E3225;
+    --color-sage: #8BA888;            /* muted sage */
+    --color-moss: #5E7A5C;            /* moss */
+    --color-terra: #C2693C;           /* terracotta accent */
+    --color-terra-deep: #A4542C;
+    --color-clay: #D9A679;            /* warm clay */
+    --color-petal: #E8C9B8;           /* soft petal */
+
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+    --font-detail: "Manrope", system-ui, sans-serif;
+
+    --radius-control: 999px;
+    --radius-card: 18px;
+    --radius-stage: 28px;
+
+    --shadow-subtle: 0 1px 2px rgba(36, 48, 39, 0.06), 0 6px 18px rgba(36, 48, 39, 0.06);
+    --shadow-elevated: 0 2px 6px rgba(36, 48, 39, 0.08), 0 24px 60px rgba(36, 48, 39, 0.14);
+    --focus-ring: 0 0 0 3px rgba(194, 105, 60, 0.45);
+  }
+
+  /* Override site-factory body padding-top — ConceptBanner floats bottom-right */
+  body {
+    padding-top: 0 !important;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html { scroll-behavior: auto; scroll-padding-top: 5.25rem; }
+
+  ::selection { background: var(--color-terra); color: #fff; }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-canvas-deep); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-sage);
+    border-radius: 999px;
+    border: 2px solid var(--color-canvas-deep);
+  }
+
+  .font-display { font-family: var(--font-display); font-optical-sizing: auto; }
+  .font-body { font-family: var(--font-body); }
+
+  /* Decorative grain texture overlay (subtle, organic) */
+  .grain-overlay { position: relative; }
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  @media (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active * { cursor: none !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
